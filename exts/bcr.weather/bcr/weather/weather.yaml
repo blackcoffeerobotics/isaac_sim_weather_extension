@@ -1,0 +1,125 @@
+# Weather presets. Every key is described in the README.
+# Live particles ~ rate x lifetime, capped at max_particles: this sets both the density and the cost.
+
+scene:
+  gravity: [0.0, 0.0, -9.81]  # world gravity [m/s^2]; each preset scales it with `gravity`
+  ground_z: 0.0               # particles below this height die
+
+rain:
+  type: box
+  size: [20.0, 20.0, 0.0]     # [m]
+  position: [0.0, 0.0, 10.0]  # [m]
+  rate: 2000                  # [1/s]
+  lifetime: 1.2               # [s]
+  min_velocity: 8.0           # [m/s]
+  max_velocity: 10.0
+  direction: [0.0, 0.0, -1.0]
+  particle_size: [0.015, 0.8] # width, length [m]
+  scale_rate: 0.0             # [m/s]
+  gravity: 0.0                # drops already fall at terminal speed
+  wind: [0.0, 0.0, 0.0]       # [m/s]
+  noise: 0.0                  # [m/s^2]
+  particle: streak
+  color: [235, 240, 250]      # 0-255
+  opacity: 1.0
+  material: preview
+  fade: false
+  max_particles: 3000
+  show_shape: false
+
+fog:
+  type: box
+  size: [30.0, 30.0, 1.2]     # thin ground layer, wider than the view
+  position: [0.0, 0.0, 0.6]
+  rate: 150
+  lifetime: 12.0
+  min_velocity: 0.02
+  max_velocity: 0.08
+  direction: [1.0, 0.0, 0.0]
+  particle_size: [4.0, 1.0]   # flat, wide blobs blend into a smooth layer
+  scale_rate: 0.0
+  gravity: 0.0
+  wind: [0.3, 0.0, 0.0]
+  noise: 0.05
+  particle: blob
+  color: [217, 217, 224]
+  opacity: 0.025              # fog comes from many faint blobs overlapping
+  material: pbr               # needed for soft opacity
+  fade: true
+  max_particles: 2200
+  show_shape: false
+
+snow:
+  type: box
+  size: [20.0, 20.0, 0.0]
+  position: [0.0, 0.0, 8.0]
+  rate: 500
+  lifetime: 10.0              # longer than the fall, so flakes die at the ground
+  min_velocity: 0.8
+  max_velocity: 1.5
+  direction: [0.0, 0.0, -1.0]
+  particle_size: [0.03, 0.03]
+  scale_rate: 0.0
+  gravity: 0.0
+  wind: [0.8, 0.3, 0.0]
+  noise: 1.5                  # flutter
+  particle: blob
+  color: [245, 245, 250]
+  opacity: 1.0
+  material: preview
+  fade: false
+  max_particles: 4500
+  show_shape: false
+
+dust:                         # motes rising off a disc, lit by a spot light from above
+  type: cylinder
+  size: [3.0, 0.0, 0.0]       # diameter, unused, height
+  position: [0.0, 0.0, 0.05]
+  rate: 150
+  lifetime: 12.0
+  min_velocity: 0.05
+  max_velocity: 0.25
+  direction: [0.0, 0.0, 1.0]
+  particle_size: [0.012, 0.012]
+  scale_rate: 0.0
+  gravity: 0.0
+  wind: [0.05, 0.0, 0.0]
+  noise: 0.15
+  particle: blob
+  color: [176, 136, 92]
+  opacity: 1.0
+  material: preview
+  fade: true
+  max_particles: 2500
+  show_shape: true
+  light: 300000
+  light_height: 6.0           # [m] above the emitter
+  light_angle: 14.0           # cone half-angle [deg]; covers the disc from 6 m
+  light_color: [255, 240, 210]
+
+storm:                        # heavy rain in gusty wind, with lightning and ground fog
+  with: "fog"
+  type: box
+  size: [24.0, 24.0, 0.0]
+  position: [-6.0, -2.0, 10.0]  # upwind, so the slanted rain covers the centre
+  rate: 3000
+  lifetime: 1.2
+  min_velocity: 10.0
+  max_velocity: 12.0
+  direction: [0.0, 0.0, -1.0]
+  particle_size: [0.015, 1.0]
+  scale_rate: 0.0
+  gravity: 0.0
+  wind: [8.0, 2.0, 0.0]
+  gust: 6.0
+  gust_period: 5.0
+  lightning: 15.0             # flashes per minute
+  lightning_intensity: 4000.0
+  noise: 0.0
+  particle: streak
+  color: [215, 222, 235]
+  opacity: 1.0
+  material: preview
+  fade: false
+  max_particles: 3500         # every slot is drawn, so keep this close to rate x lifetime
+  show_shape: false

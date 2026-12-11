@@ -1,0 +1,25 @@
+[package]
+version = "0.1.0"
+title = "BCR Weather"
+description = "Visual weather for Isaac Sim: rain, storm, snow, fog and dust as lightweight particles, with live-editable presets."
+category = "Simulation"
+keywords = ["weather", "particles", "rain", "snow", "fog", "dust", "storm", "isaac sim"]
+readme = "docs/README.md"
+# authors, repository: to be added before release
+
+[dependencies]
+"omni.ui" = {}
+"omni.usd" = {}
+"omni.kit.menu.utils" = {}
+"omni.kit.window.filepicker" = {}
+
+[[python.module]]
+name = "bcr.weather"
+
+[documentation]
+pages = [
+    "docs/README.md",
+]
+
+[[test]]
+timeout = 300
