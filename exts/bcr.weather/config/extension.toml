@@ -5,7 +5,10 @@ description = "Visual weather for Isaac Sim: rain, storm, snow, fog and dust as 
 category = "Simulation"
 keywords = ["weather", "particles", "rain", "snow", "fog", "dust", "storm", "isaac sim"]
 readme = "docs/README.md"
-# authors, repository: to be added before release
+icon = "data/icon.png"
+preview_image = "data/preview.png"
+authors = ["Black Coffee Robotics"]
+# repository: to be added with the GitHub repo
 
 [dependencies]
 "omni.ui" = {}
