@@ -377,6 +377,7 @@ class WeatherExtension(omni.ext.IExt):
         for name, em in list(self._emitters.items()):
             if not em.inst.GetPrim().IsValid():  # stage closed or prim deleted
                 del self._emitters[name]
+                self._update_soft()
                 continue
             t = time.perf_counter()
             em.step(dt)

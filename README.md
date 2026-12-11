@@ -1,10 +1,15 @@
 # BCR Weather
 
-BCR Weather is an Isaac Sim extension that adds visual weather to any scene: rain, storm, snow, fog and dust. The
-particles are real geometry in the stage, so every camera and RTX lidar sees them, but they have no mass or
-collisions and add no physics load. Each preset can be started from a window and edited live.
+![BCR Weather presets: rain, snow, fog, dust and storm](docs/media/showreel.mp4)
 
-Tested with Isaac Sim 6.0 and 6.2.
+## About
+
+BCR Weather is an Isaac Sim extension that adds visual weather to any scene: rain, storm, snow, fog and dust. The
+effects are visual only and cheap to run: each preset is a single USD PointInstancer whose particles are spawned, moved
+and removed in numpy every frame, with no mass, no collisions and no physics load. They are still real geometry in the
+stage, so every camera and RTX lidar sees them.
+
+**Compatibility:** tested on Isaac Sim 6.0 and 6.2 (Linux).
 
 ## Installation
 
@@ -28,32 +33,39 @@ Then add it to Isaac Sim:
 
 Open any scene, then **Window → BCR Weather**:
 
+<p align="center"><img src="exts/bcr.weather/data/preview.png" alt="BCR Weather window next to a running storm" width="720"></p>
+
 1. Pick a preset and press **Start**. Several presets can run at once.
 2. Edit any value: changes apply live, except fields marked `*`, which apply on the next **Start**.
 3. **Stop** removes that preset, **Stop all** removes everything.
 4. **Save...** stores the current values as a new preset file (by default in `${data}/bcr.weather`), and **Load...**
    adds presets from a preset file.
 
-## Presets
+The window can be docked like any Isaac Sim panel: drag its title bar onto a tab row, e.g. next to **Stage**.
+
+## Built-in presets
+
+Five ready-made presets ship with the extension. Start any of them as is, or use one as a starting point for your own.
 
 <table>
   <tr>
-    <td align="center"><img src="docs/media/rain.gif" alt="Rain preset" width="260"><br><b>Rain</b></td>
-    <td align="center"><img src="docs/media/storm.gif" alt="Storm preset" width="260"><br><b>Storm</b></td>
-    <td align="center"><img src="docs/media/snow.gif" alt="Snow preset" width="260"><br><b>Snow</b></td>
+    <td align="center"><img src="docs/media/rain.gif" alt="Rain preset" width="260"><br><b>Rain</b><br><sub>Steady rain, thin falling streaks</sub></td>
+    <td align="center"><img src="docs/media/storm.gif" alt="Storm preset" width="260"><br><b>Storm</b><br><sub>Heavy rain, gusty wind, lightning and ground fog</sub></td>
+    <td align="center"><img src="docs/media/snow.gif" alt="Snow preset" width="260"><br><b>Snow</b><br><sub>Slow flakes drifting and fluttering down</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/media/fog.gif" alt="Fog preset" width="260"><br><b>Fog</b></td>
-    <td align="center"><img src="docs/media/dust.gif" alt="Dust preset" width="260"><br><b>Dust</b></td>
+    <td align="center"><img src="docs/media/fog.gif" alt="Fog preset" width="260"><br><b>Fog</b><br><sub>Low, soft layer drifting over the ground</sub></td>
+    <td align="center"><img src="docs/media/dust.gif" alt="Dust preset" width="260"><br><b>Dust</b><br><sub>Fine motes rising from a disc into a spot light</sub></td>
   </tr>
 </table>
 
-## Configuration
+## Preset options
 
-The built-in presets are in [`weather.yaml`](exts/bcr.weather/bcr/weather/weather.yaml): one block per preset, plus
-`scene` (world `gravity` and `ground_z`, shared by all presets).
+Every field in the window is one of these options. The built-in presets are defined in
+[`weather.yaml`](exts/bcr.weather/bcr/weather/weather.yaml), one block per preset, plus `scene` (world `gravity` and
+`ground_z`, shared by all presets).
 
-| Key | Example | Description |
+| Option | Example | What it does |
 |---|---|---|
 | `type` | `box` | Emitter shape: `box` or `cylinder` |
 | `size` | `[20.0, 20.0, 0.0]` | Emitter size [m] (cylinder: diameter, unused, height) |
@@ -80,7 +92,3 @@ The built-in presets are in [`weather.yaml`](exts/bcr.weather/bcr/weather/weathe
 | `with` | `"fog"` | Other presets to start and stop together |
 
 Live particles ≈ `rate × lifetime`, capped at `max_particles`. This sets both the density and the cost.
-
-## License
-
-Apache License 2.0. See [LICENSE](LICENSE).
