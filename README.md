@@ -55,7 +55,7 @@ Five ready-made presets ship with the extension. Start any of them as is, or use
   </tr>
   <tr>
     <td align="center"><img src="docs/media/fog.gif" alt="Fog preset" width="260"><br><b>Fog</b><br><sub>Low, soft layer drifting over the ground</sub></td>
-    <td align="center"><img src="docs/media/dust.gif" alt="Dust preset" width="260"><br><b>Dust</b><br><sub>Fine motes rising from a disc into a spot light</sub></td>
+    <td align="center"><img src="docs/media/dust.gif" alt="Dust preset" width="260"><br><b>Dust</b><br><sub>A plume of fine motes rising from one spot into a light</sub></td>
   </tr>
 </table>
 
