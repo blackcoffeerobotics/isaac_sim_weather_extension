@@ -71,31 +71,29 @@ snow:
   max_particles: 6000
   show_shape: false
 
-dust:                         # a plume of motes rising from one small spot, lit by a spot light from above
-  type: cylinder
-  size: [0.6, 0.0, 0.0]       # diameter, unused, height: one small source; noise spreads the plume as it rises
-  position: [0.0, 0.0, 0.05]
-  rate: 800                   # many fine specks read as dust
-  lifetime: 6.0               # short: they fade before drifting far out to the sides
-  min_velocity: 0.1
-  max_velocity: 0.4
-  direction: [0.0, 0.0, 1.0]
-  particle_size: [0.006, 0.006] # fine specks; bigger read as beads or bubbles
-  scale_rate: 0.0
-  gravity: 0.0
-  wind: [0.05, 0.0, 0.0]
-  noise: 0.1                  # spreads the plume into a cone; 0.15 made motes dart about, 0.05 a straight block
+dust:                         # wind-blown dust: a light haze of soft puffs rolling across the ground in gusts
+  type: box
+  size: [0.5, 5.0, 2.0]       # a very small inlet, 5 m wide, 2 m tall
+  position: [-6.0, 0.0, 1.0]  # close upwind, so short-lived puffs still reach the view
+  rate: 50
+  lifetime: 6.0               # short: dies soon after crossing the view
+  min_velocity: 0.8           # [m/s] a slow roll
+  max_velocity: 1.2
+  direction: [1.0, 0.0, 0.0]
+  particle_size: [1.5, 0.6]   # small, flattened puffs: up close each edge covers less of the view
+  scale_rate: 0.3             # [m/s] puffs spread and overlap as they travel, so their outlines blend
+  gravity: 0.0                # haze does not settle
+  wind: [0.5, 0.0, 0.0]       # [m/s]
+  gust: 0.8                   # [m/s] rolling in waves
+  gust_period: 3.0
+  noise: 0.3                  # some swirl
   particle: blob
-  color: [176, 136, 92]
-  opacity: 1.0
-  material: preview
+  color: [165, 115, 70]       # warm, slightly orange brown (light tan glowed)
+  opacity: 0.004              # half of 0.008 at twice the rate: the puff outlines ("bubbles") at half strength
+  material: pbr               # needed for soft opacity
   fade: true
-  max_particles: 5500          # rate x lifetime = 4800, plus room for the lifetime jitter
-  show_shape: true
-  light: 300000
-  light_height: 6.0           # [m] above the emitter
-  light_angle: 14.0           # cone half-angle [deg]; covers the plume from 6 m
-  light_color: [255, 240, 210]
+  max_particles: 350          # rate x lifetime = 300, plus room for the lifetime jitter
+  show_shape: false
 
 storm:                        # heavy rain in gusty wind, with lightning and ground fog
   with: "fog"
