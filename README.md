@@ -1,6 +1,6 @@
 # BCR Weather
 
-![BCR Weather presets: rain, snow, fog, dust and storm](docs/media/showreel.mp4)
+https://github.com/user-attachments/assets/6fca51c1-23e4-4af6-9c4c-abd13cace0a0
 
 ## About
 
@@ -17,7 +17,7 @@ Requires an [Isaac Sim](https://docs.isaacsim.omniverse.nvidia.com/6.2.0/) insta
 extension needs ships with it. Clone the repository on the machine that runs Isaac Sim:
 
 ```bash
-git clone https://gitlab.blackcoffeerobotics.com/bcr_sai/particle_emitter_extension.git
+git clone https://github.com/blackcoffeerobotics/isaac_sim_weather_extension.git
 ```
 
 Then add it to Isaac Sim:
@@ -25,7 +25,7 @@ Then add it to Isaac Sim:
 1. Open **Window → Extensions**, click **☰** (top left) and choose **Settings**.
 2. Under **Extension Search Paths**, click **+** and add the `exts` folder of the clone:
     ```
-    <path to>/particle_emitter_extension/exts
+    <path to>/isaac_sim_weather_extension/exts
     ```
 3. Search for `weather`, select **BCR Weather** and switch on **Enabled**. Tick **Autoload** to load it at every start.
 
