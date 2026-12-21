@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.0.1] - 2026-12-21
+
+### Fixed
+- Release package for the Kit community registry.
+
 ## [1.0.0] - 2026-12-19
 
 ### Added

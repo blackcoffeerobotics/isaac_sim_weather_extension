@@ -1,4 +1,4 @@
-# BCR Weather
+# Isaac Sim Weather Extension
 
 https://github.com/user-attachments/assets/6fca51c1-23e4-4af6-9c4c-abd13cace0a0
 
