@@ -1,5 +1,5 @@
 [package]
-version = "1.0.0"
+version = "1.0.1"
 title = "BCR Weather"
 description = "Visual weather for Isaac Sim: rain, storm, snow, fog and dust as lightweight particles, with live-editable presets."
 category = "Simulation"
